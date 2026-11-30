@@ -11,13 +11,9 @@ Nombre/equipo: Maite Urda/. Fecha y Python usado: 30/11/2026 / Python 3.12.10
 | Comando o escenario | Resultado obtenido | Archivo o prueba que lo demuestra |
 |---|---|---|
 | Incident y Prediction son dataclasses congeladas| dataclasses.FrozenInstanceError |Doc_evidencias.doc|
-|---|---|---|
 | Rechaza ID vacío y descripción menor de diez caracteres| DomainValidationError| Doc_evidencias.doc|
-|---|---|---|
-| Rechaza importe negativo| DomainValidationError|Doc_evidencias.doc|
-|---|---|---|
+| Rechaza importe negativo| DomainValidationError|Doc_evidencias.doc
 | Rechaza confianza fuera de [0,1] y prioridad desconocida| DomainValidationError|Doc_evidencias.doc|
-|---|---|---|
 | Pasas los Test|2 passed|Doc_evidencias.doc|
 
 ### Tarea 2 ·Cargar CSV sin contaminar el dominio
@@ -25,11 +21,8 @@ Nombre/equipo: Maite Urda/. Fecha y Python usado: 30/11/2026 / Python 3.12.10
 | Comando o escenario | Resultado obtenido | Archivo o prueba que lo demuestra |
 |---|---|---|
 | Carga tres Incident tipados desde incidents.csv| Una lista de objetos Incident con los datos del fichero | Doc_evidencias.doc|
-|---|---|---|
 | Valida urgent y convierte false a False sin bool(cadena)|ValueError cuando el valor de urgent no ses True o False y una variable de tipo booleano | Doc_evidencias.doc|
-|---|---|---|
 | Carga pares de entrenamiento y conserva las validaciones de dominio| Una lista de tuplas con los datos del fichero training.csv lista para entrenar al modelo.|Doc_evidencias.doc|
-|---|---|---|
 | Ejecución de los Test|2 passed|Doc_evidencias.doc|
 
 ### Tarea 3 · Integrar el clasificador proporcionado
@@ -37,9 +30,7 @@ Nombre/equipo: Maite Urda/. Fecha y Python usado: 30/11/2026 / Python 3.12.10
 | Comando o escenario | Resultado obtenido | Archivo o prueba que lo demuestra |
 |---|---|---|
 | Usa fit y predict con sus contratos sin reimplementar Naive Bayes| Obtenemos un modelo entrenado preparado para predecir| Doc_evidencias.doc|
-|---|---|---|
 | Conserva categoría no vacía y confianza válida|Obtengo una categoría no vacía y una confianza entre 0 y 1 | Doc_evidencias.doc|
-|---|---|---|
 | Ejecución de los Test|1 passed|Doc_evidencias.doc|
 
 ### Tarea 4 ·Aplicar una política explícita de prioridad
@@ -47,11 +38,8 @@ Nombre/equipo: Maite Urda/. Fecha y Python usado: 30/11/2026 / Python 3.12.10
 | Comando o escenario | Resultado obtenido | Archivo o prueba que lo demuestra |
 |---|---|---|
 | Urgencia o importe ≥10.000| Obtenemos el valor esperado HIGH| Doc_evidencias.doc|
-|---|---|---|
 | Entre 1.000 y menos de 10.000 sin urgencia| Obtenemos MEDIUM y por debajo LOW| Doc_evidencias.doc|
-|---|---|---|
 | Demuestra 999,99 / 1.000 / 9.999,99 / 10.000 y urgente con importe bajo| Obtnemos resultados de LOW/ MEDIUM/MEDIUM/HIG/HIG| Doc_evidencias.doc|
-|---|---|---|
 | Ejecución de los Test|4 passed|Doc_evidencias.doc|
 
 ### Tarea 5 ·Orquestar y exportar predicciones
@@ -59,11 +47,8 @@ Nombre/equipo: Maite Urda/. Fecha y Python usado: 30/11/2026 / Python 3.12.10
 | Comando o escenario | Resultado obtenido | Archivo o prueba que lo demuestra |
 |---|---|---|
 | Recibe dependencias y delega categoría y prioridad|La clase IncidentClassificationService recibe la politica y el clasificador a utilizar y classify utiliza esos protocolos para realizar la clasificación.| Doc_evidencias.doc|
-|---|---|---|
 | Conserva identificador, orden y número de entradas|Observamos que el identificador se mantiene y el orden y núero de incidencias se mantiene, apareciendo estas útimas clasificadas.| Doc_evidencias.doc|
-|---|---|---|
 | Cada predicción incluye una explicación coherente con sus campos|Todas las predicciones incluye una explicación haciendo alusiós a los valores de sus campos | Doc_evidencias.doc|
-|---|---|---|
 | Ejecución de los Test|2 passed|Doc_evidencias.doc|
 
 ### Tarea 6 ·Entregar un CLI probado de extremo a extremo
@@ -71,9 +56,7 @@ Nombre/equipo: Maite Urda/. Fecha y Python usado: 30/11/2026 / Python 3.12.10
 | Comando o escenario | Resultado obtenido | Archivo o prueba que lo demuestra |
 |---|---|---|
 | CLI procesa los tres registros desde las rutas indicadas| CLI se ejecuta sin errores y nos da el mensaje de que se han procesado 3 incidencias sintéticas y que se ha creado el .json en el directorio indicado| Doc_evidencias.doc|
-|---|---|---|
 | JSON UTF-8 válido con todos los campos y carpeta de salida creada.|.json ha sido creado y tiene el formato esperado para cada incidencia. | Doc_evidencias.doc|
-|---|---|---|
 | Ejecución de los Test|1 passed|Doc_evidencias.doc|
 
 ## Casos positivos y negativos
@@ -133,53 +116,31 @@ Los datos sintéticos utilizados son los ejemplos modificados que venían en la 
 ## Autoevaluación
 
 Una fila por subcriterio de RUBRICA.md: puntos solicitados y evidencia localizable. No confundir el resultado esperado con un resultado ejecutado.
-|---|---|---|
+
+
 | Subcriterio | Puntos concedidos | Evidencia: archivo, prueba o ejecución| Mejora necesaria|
-|---|---|---|
+|---|---|---|---|
 | Incident y Prediction son dataclasses congeladas | 4 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Rechaza ID vacío y descripción menor de diez caracteres | 4 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Rechaza importe negativo | 4 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Rechaza confianza fuera de [0,1] y prioridad desconocida | 3 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Carga tres Incident tipados desde incidents.csv | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Valida urgent y convierte false a False sin bool(cadena) | 5| Doc_evidencias.doc| N/A|
-|---|---|---|
 | Carga pares de entrenamiento y conserva las validaciones de dominio | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Usa fit y predict con sus contratos sin reimplementar Naive Bayes | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Conserva categoría no vacía y confianza válida | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Urgencia o importe ≥10.000 da HIGH.| 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Entre 1.000 y menos de 10.000 sin urgencia da MEDIUM; por debajo da LOW | 5 | Doc_evidencias.doc| N/A|
-|---|---|---| 
 | Demuestra 999,99 / 1.000 / 9.999,99 / 10.000 y urgente con importe bajo | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Recibe dependencias y delega categoría y prioridad | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Conserva identificador, orden y número de entradas | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Cada predicción incluye una explicación coherente con sus campos | 5 | Doc_evidencias.doc| N/A|
-|---|---|---| 
 | CLI procesa los tres registros desde las rutas indicadas | 5 | Doc_evidencias.doc| N/A|
-|---|---|---| 
 | JSON UTF-8 válido con todos los campos y carpeta de salida creada | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | La suite proporcionada pasa sin desactivar aserciones | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Aporta evidencia de límites y del rechazo de urgent inválido | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Explica categoría frente a prioridad y una invariante | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Registra comandos, resultados reales y ayuda consultada | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 | Declara datos sintéticos, limitación y decisión humana | 5 | Doc_evidencias.doc| N/A|
-|---|---|---|
 
 ## Documento de evidencias
-[text](../Doc_Evidencias.docx)
